@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="inferno">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Devil's Mind - Advanced AI Assistant from the Depths">
+  <meta name="theme-color" content="#8b0000">
+  
+  <title>Devil's Mind</title>
+  
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  
+  <!-- PARTICLES BACKGROUND -->
+  <div class="particles" id="particles"></div>
+  <div class="bg-gradient"></div>
+  
+  <!-- APP CONTAINER -->
+  <div id="app">
+    
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">👿</div>
+          <div class="logo-text">
+            <span class="logo-title">Devil's Mind</span>
+            <span class="logo-version">v3.0</span>
+          </div>
+        </div>
+        <button class="btn-icon" id="closeSidebarBtn" title="Close">
+          <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      
+      <div class="sidebar-content">
+        <button class="btn-primary btn-new-chat" id="newChatBtn">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          <span>New Chat</span>
+        </button>
+        
+        <div class="sidebar-section">
+          <div class="section-label">Recent Conversations</div>
+          <div class="chat-history" id="chatHistory"></div>
+        </div>
+      </div>
+      
+      <div class="sidebar-footer">
+        <button class="btn-sidebar" id="themeBtn">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <span>Theme</span>
+        </button>
+        <button class="btn-sidebar" id="settingsBtn">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+        <button class="btn-sidebar" id="statsBtn">
+          <svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+          <span>Stats</span>
+        </button>
+      </div>
+    </aside>
+    
+    <!-- MAIN CONTENT -->
+    <main class="main">
+      
+      <!-- HEADER -->
+      <header class="header">
+        <button class="btn-icon" id="menuBtn" title="Menu">
+          <svg viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+        
+        <!-- API STATUS -->
+        <div class="api-status" id="apiStatus">
+          <div class="status-indicator">
+            <div class="status-dot" id="statusDot"></div>
+            <span class="status-text" id="statusText">Connecting...</span>
+          </div>
+          <button class="btn-reset" id="resetKeysBtn">
+            <svg viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            <span>Reset</span>
+          </button>
+        </div>
+        
+        <!-- MODE SELECTOR -->
+        <div class="mode-selector" id="modeSelector">
+          <button class="mode-btn active" data-mode="chat"><span class="icon">💬</span><span class="label">Chat</span></button>
+          <button class="mode-btn" data-mode="story"><span class="icon">📖</span><span class="label">Story</span></button>
+          <button class="mode-btn" data-mode="code"><span class="icon">💻</span><span class="label">Code</span></button>
+          <button class="mode-btn" data-mode="study"><span class="icon">📚</span><span class="label">Study</span></button>
+          <button class="mode-btn" data-mode="planner"><span class="icon">📋</span><span class="label">Plan</span></button>
+          <button class="mode-btn" data-mode="image"><span class="icon">🎨</span><span class="label">Image</span></button>
+          <button class="mode-btn" data-mode="translate"><span class="icon">🌍</span><span class="label">Translate</span></button>
+          <button class="mode-btn" data-mode="analyze"><span class="icon">🔍</span><span class="label">Analyze</span></button>
+        </div>
+        
+        <!-- AUTO DETECT -->
+        <label class="toggle-switch" title="Auto-detect mode">
+          <input type="checkbox" id="autoDetect">
+          <span class="toggle-slider"></span>
+          <span class="toggle-label">Auto</span>
+        </label>
+      </header>
+      
+      <!-- CHAT AREA -->
+      <div class="chat-area" id="chatArea">
+        
+        <!-- WELCOME SCREEN -->
+        <div class="welcome" id="welcomeScreen">
+          <div class="welcome-icon">👿</div>
+          <h1 class="welcome-title">Devil's Mind</h1>
+          <p class="welcome-subtitle">Your AI companion from the depths of innovation</p>
+          
+          <div class="quick-actions">
+            <button class="quick-btn" data-prompt="Write me a dark, captivating short story">
+              <span class="quick-icon">📖</span>
+              <span class="quick-text">Write a story</span>
+            </button>
+            <button class="quick-btn" data-prompt="Explain quantum computing in simple terms">
+              <span class="quick-icon">📚</span>
+              <span class="quick-text">Learn something</span>
+            </button>
+            <button class="quick-btn" data-prompt="Help me plan my productive week ahead">
+              <span class="quick-icon">📋</span>
+              <span class="quick-text">Plan my week</span>
+            </button>
+            <button class="quick-btn" data-prompt="Write a Python function to sort a list efficiently">
+              <span class="quick-icon">💻</span>
+              <span class="quick-text">Write code</span>
+            </button>
+          </div>
+        </div>
+        
+        <!-- MESSAGES -->
+        <div class="messages" id="messages"></div>
+        
+      </div>
+      
+      <!-- INPUT AREA -->
+      <div class="input-area">
+        <div class="input-container">
+          <textarea 
+            id="userInput" 
+            placeholder="Type your message... (Shift+Enter for new line)"
+            rows="1"
+          ></textarea>
+          <div class="input-actions">
+            <span class="char-count" id="charCount">0</span>
+            <button class="btn-icon" id="voiceBtn" title="Voice input">
+              <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v4M8 23h8"/></svg>
+            </button>
+            <button class="btn-send" id="sendBtn" title="Send message">
+              <svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="input-meta">
+          <span id="modelIndicator">Model: Auto</span>
+          <span class="separator">•</span>
+          <span id="modeIndicator">Mode: Chat</span>
+        </div>
+      </div>
+      
+    </main>
+    
+  </div>
+  
+  <!-- THEME MODAL -->
+  <div class="modal" id="themeModal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>🎨 Hell Themes</h2>
+        <button class="btn-icon modal-close"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="theme-grid">
+          <button class="theme-option" data-theme="inferno">
+            <div class="theme-preview inferno"></div>
+            <span>🔥 Inferno</span>
+          </button>
+          <button class="theme-option" data-theme="abyss">
+            <div class="theme-preview abyss"></div>
+            <span>🌑 Abyss</span>
+          </button>
+          <button class="theme-option" data-theme="blood">
+            <div class="theme-preview blood"></div>
+            <span>🩸 Blood Moon</span>
+          </button>
+          <button class="theme-option" data-theme="demon">
+            <div class="theme-preview demon"></div>
+            <span>👹 Demon</span>
+          </button>
+          <button class="theme-option" data-theme="phantom">
+            <div class="theme-preview phantom"></div>
+            <span>👻 Phantom</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- SETTINGS MODAL -->
+  <div class="modal" id="settingsModal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>⚙️ Settings</h2>
+        <button class="btn-icon modal-close"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-group">
+          <label>Preferred Model</label>
+          <select id="preferredModel"><option value="">Auto (Recommended)</option></select>
+        </div>
+        <div class="setting-group">
+          <label>Temperature: <span id="tempValue">0.7</span></label>
+          <input type="range" id="temperature" min="0" max="2" step="0.1" value="0.7">
+          <p class="setting-hint">Lower = focused, Higher = creative</p>
+        </div>
+        <div class="setting-group">
+          <label>Max Tokens: <span id="tokensValue">2048</span></label>
+          <input type="range" id="maxTokens" min="256" max="8192" step="256" value="2048">
+        </div>
+        <div class="setting-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="autoScroll" checked>
+            <span>Auto-scroll to new messages</span>
+          </label>
+        </div>
+        <div class="setting-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="soundEnabled">
+            <span>Sound notifications</span>
+          </label>
+        </div>
+        <div class="setting-group">
+          <button class="btn-danger" id="clearAllData">🗑️ Clear All Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- STATS MODAL -->
+  <div class="modal" id="statsModal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content modal-large">
+      <div class="modal-header">
+        <h2>📊 Statistics</h2>
+        <button class="btn-icon modal-close"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="modal-body" id="statsContent">Loading...</div>
+    </div>
+  </div>
+  
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+  
+  <script src="app.js"></script>
+</body>
+</html>
